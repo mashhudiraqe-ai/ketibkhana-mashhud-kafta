@@ -5,26 +5,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>کتێبخانەی مشهود کفتە</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Arial,sans-serif;
  background:#f4f1e9;
  color:#29251f;
 }
+
 header{
  background:#263b32;
  color:white;
  text-align:center;
- padding:30px 15px;
+ padding:35px 15px;
 }
-header h1{margin:0 0 10px}
+
+header h1{margin:0 0 12px}
+
 nav{
  background:#192a23;
- padding:14px;
+ padding:15px;
  text-align:center;
 }
+
 nav button{
  background:none;
  color:white;
@@ -33,26 +39,37 @@ nav button{
  margin:0 12px;
  cursor:pointer;
 }
-.container{padding:25px 15px;max-width:800px;margin:auto}
+
+.container{
+ padding:25px 15px;
+ max-width:800px;
+ margin:auto;
+}
+
 .book{
  background:white;
- padding:22px;
- margin:15px 0;
- border-radius:12px;
+ padding:25px;
+ margin:18px 0;
+ border-radius:14px;
  box-shadow:0 3px 12px #0001;
+ text-align:center;
 }
+
 .book h2{color:#263b32}
+
 .btn{
+ display:inline-block;
  background:#263b32;
  color:white;
- border:0;
- padding:12px 22px;
- border-radius:8px;
- cursor:pointer;
+ text-decoration:none;
+ padding:13px 25px;
+ border-radius:9px;
  font-size:16px;
 }
+
 .page{display:none}
 .page.active{display:block}
+
 footer{
  background:#263b32;
  color:white;
@@ -62,6 +79,7 @@ footer{
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -77,32 +95,29 @@ footer{
 <div class="container">
 
 <section id="home" class="page active">
-<h2>کتێبەکانمان</h2>
+
+<h2>📚 کتێبەکانمان</h2>
 
 <div class="book">
 <h2>📖 ژیاننامەی ئەدەم فلاف</h2>
-<p>ژیاننامەیەکی تایبەت و تایبەتمەند.</p>
-<button class="btn" onclick="showPage('book1')">
+<p>ژیاننامەیەکی تایبەت و جوان.</p>
+
+<a class="btn"
+href="Adam-flafl.pdf"
+target="_blank">
 خوێندنەوەی کتێب
-</button>
+</a>
+
 </div>
 
 </section>
 
-<section id="book1" class="page">
-<a class="btn" href="Adam-flafl.pdf" target="_blank">
-خوێندنەوەی کتێب
-</a>
-<h1>📖 ژیاننامەی ئەدەم فلاف</h1>
-<hr>
-<h2>پێشەکی</h2>
-<p>بەخێربێن بۆ ژیاننامەی ئەدەم فلاف.</p>
-<p>ئەم کتێبە تایبەتە و چیرۆکی ژیانی ئەدەم تێدایە.</p>
-</section>
-
 <section id="about" class="page">
 <h2>دەربارەی کتێبخانە</h2>
-<p>کتێبخانەی مشهود کفتە شوێنێکە بۆ خوێندنەوە و بڵاوکردنەوەی کتێب.</p>
+<p>
+کتێبخانەی مشهود کفتە شوێنێکە بۆ خوێندنەوە،
+زانست و بڵاوکردنەوەی کتێب.
+</p>
 </section>
 
 </div>

@@ -45,7 +45,13 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px;border-t
 </main>
 <footer>© کتێبخانەی مشهود کفتە</footer>
 <script>
-const books=[];const booksEl=document.getElementById('books'),search=document.getElementById('search'),category=document.getElementById('category');
+const books=[{
+title:'ژیاننامەی فلاف',
+author:'فلاف',
+category:'گشتی',
+url:'Adam-flafl.pdf',
+filename:'Adam-flafl.pdf'
+}];const booksEl=document.getElementById('books'),search=document.getElementById('search'),category=document.getElementById('category');
 function render(){const q=search.value.trim().toLowerCase(),c=category.value;const filtered=books.filter(b=>(c==='هەموو'||b.category===c)&&(`${b.title} ${b.author}`.toLowerCase().includes(q)));document.getElementById('count').textContent=filtered.length+' کتێب';booksEl.innerHTML='';
 if(!filtered.length){booksEl.innerHTML='<div class="empty">هێشتا هیچ کتێبێک زیاد نەکراوە. PDF ـێک زیاد بکە بۆ دەستپێکردن.</div>';return}
 filtered.forEach(b=>{const card=document.createElement('article');card.className='card';card.innerHTML='<div class="cover">📖</div><h3></h3><p></p><div class="actions"><button class="read">خوێندنەوە</button><button class="secondary download">داگرتن</button></div>';card.querySelector('h3').textContent=b.title;card.querySelector('p').textContent=b.author+' • '+b.category;card.querySelector('.read').onclick=()=>openReader(b);card.querySelector('.download').onclick=()=>{const a=document.createElement('a');a.href=b.url;a.download=b.filename;a.click()};booksEl.appendChild(card)})}

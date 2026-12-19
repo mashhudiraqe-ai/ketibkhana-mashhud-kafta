@@ -1,66 +1,262 @@
+
 <!doctype html>
 <html lang="ku" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="کتێبخانەی مشهود کفتە؛ کتێبخانەیەکی کوردی بۆ دۆزینەوە و خوێندنەوەی کتێب.">
 <title>کتێبخانەی مشهود کفتە</title>
 <style>
-:root{--ink:#17251f;--muted:#66756e;--green:#176b4b;--mint:#eaf4ee;--paper:#fbfcfa;--line:#e2e9e4}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
-header{background:linear-gradient(135deg,#104b37,#207b57);color:white;padding:30px 18px 38px}.wrap{max-width:1050px;margin:auto;padding:0 18px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:800;font-size:23px}.pill{border:1px solid #ffffff70;border-radius:30px;padding:5px 12px;font-size:13px}
-h1{font-size:clamp(27px,5vw,42px);margin:28px 0 5px}header p{margin:0;color:#e4f1e9}main{padding:24px 0 50px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 22px}input,select,button{font:inherit}.search{flex:1;min-width:190px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:white}
-select{padding:12px;border:1px solid var(--line);border-radius:12px;background:white}button,.upload-label{border:0;background:var(--green);color:white;border-radius:12px;padding:11px 16px;cursor:pointer;font-weight:700}
-.upload-label{display:inline-block}input[type=file]{display:none}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 12px}
-.section-head h2{font-size:20px;margin:0}.count{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;min-height:220px;box-shadow:0 3px 12px #102c1c08}
-.cover{height:104px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:42px;margin-bottom:12px}.card h3{font-size:17px;margin:0 0 4px}.card p{margin:0 0 12px;color:var(--muted);font-size:13px}
-.card .actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}.card button{font-size:13px;padding:8px 11px}.card button.secondary{background:#edf3ef;color:var(--green)}
-.empty{padding:24px;text-align:center;border:1px dashed #b9c9bf;border-radius:14px;color:var(--muted);grid-column:1/-1}
-.note{margin-top:26px;background:#f0f5f1;border-radius:14px;padding:14px 16px;color:#40554a;font-size:13px}
-footer{text-align:center;padding:20px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
-#reader{display:none;margin-top:24px;background:white;border:1px solid var(--line);border-radius:14px;padding:14px}#reader iframe{width:100%;height:65vh;border:0;margin-top:10px}
-@media(max-width:520px){.brand{font-size:19px}.toolbar>*{width:100%}}
+:root {
+  --ink:#17251f;
+  --green:#176b4b;
+  --mint:#eaf4ee;
+  --paper:#fbfcfa;
+  --line:#e2e9e4;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Tahoma,Arial,sans-serif;
+  line-height:1.7;
+}
+header {
+  background:linear-gradient(135deg,#104b37,#207b57);
+  color:white;
+  padding:30px 18px 38px;
+}
+.wrap {
+  max-width:1050px;
+  margin:auto;
+  padding:0 18px;
+}
+.brand {font-weight:800;font-size:23px}
+h1 {font-size:30px;margin:28px 0 5px}
+main {padding:24px 0 50px}
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:24px 0 12px;
+}
+.toolbar {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+input,select,button {font:inherit}
+.search {
+  flex:1;
+  min-width:190px;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+select {
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+button {
+  border:0;
+  background:var(--green);
+  color:white;
+  border-radius:12px;
+  padding:10px 15px;
+  cursor:pointer;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(205px,1fr));
+  gap:14px;
+}
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px;
+  min-height:210px;
+  display:flex;
+  flex-direction:column;
+}
+.cover {
+  height:104px;
+  border-radius:12px;
+  background:var(--mint);
+  display:grid;
+  place-items:center;
+  font-size:42px;
+  margin-bottom:12px;
+}
+.card h3 {margin:0 0 5px}
+.card p {color:#66756e;font-size:13px}
+.actions {margin-top:auto;display:flex;gap:8px}
+.secondary {background:#edf3ef;color:var(--green)}
+.empty {
+  padding:24px;
+  text-align:center;
+  border:1px dashed #b9c9bf;
+  border-radius:14px;
+  grid-column:1/-1;
+}
+#reader {
+  display:none;
+  margin-top:24px;
+  background:white;
+  padding:14px;
+  border-radius:14px;
+}
+#reader iframe {
+  width:100%;
+  height:65vh;
+  border:0;
+}
+footer {
+  text-align:center;
+  padding:20px;
+  color:#66756e;
+}
+@media(max-width:520px) {
+  .toolbar>* {width:100%}
+}
 </style>
 </head>
+
 <body>
-<header><div class="wrap">
- <div class="top"><div class="brand">📚 کتێبخانەی مشهود کفتە</div><span class="pill">خوێندنەوە بە خۆڕایی</span></div>
- <h1>بەخێربێیت بۆ کتێبخانەی مشهود کفتە</h1>
- <p>کتێبەکانت بدۆزەرەوە، هەڵیبژێرە و لە شوێنی خۆی بخوێنەرەوە.</p>
-</div></header>
+
+<header>
+<div class="wrap">
+<div class="brand">📚 کتێبخانەی مشهود کفتە</div>
+<h1>بەخێربێیت بۆ کتێبخانەی مشهود کفتە</h1>
+<p>کتێبەکانت بدۆزەرەوە و بە خۆڕایی بیخوێنەرەوە.</p>
+</div>
+</header>
+
 <main class="wrap">
- <div class="section-head"><h2>گەڕان لە کتێبەکان</h2><span class="count" id="count">0 کتێب</span></div>
- <div class="toolbar">
-  <input class="search" id="search" type="search" placeholder="ناوی کتێب یان نووسەر بنووسە..." aria-label="گەڕان">
-  <select id="category" aria-label="جۆری کتێب"><option value="هەموو">هەموو بەشەکان</option><option>خوێندن</option><option>مێژوو</option><option>جوگرافیا</option><option>ئەدەب</option><option>گشتی</option></select>
-  <label class="upload-label" for="pdfFile">＋ زیادکردنی PDF</label><input id="pdfFile" type="file" accept="application/pdf">
- </div>
- <div class="section-head"><h2>کتێبەکان</h2><span class="count">کتێبە زیادکراوەکان</span></div>
- <div class="grid" id="books"></div>
- <section id="reader"><div class="section-head"><h2 id="readerTitle">خوێندنەوەی کتێب</h2><button onclick="closeReader()">داخستن</button></div><iframe id="pdfView" title="خوێندنەوەی PDF"></iframe></section>
- <div class="note"><strong>تێبینی:</strong> ئەمە وەشانی سەرەتاییە. PDF ـە زیادکراوەکان لە تەنها ئەم ئامێرەدا دەردەکەون. بۆ ئەوەی هەموو کەسێک لە ئینتەرنێت بیبینێت، پێویستە فایلەکان لە شوێنێکی ئۆنلاین دابنرێن. تەنها ئەو کتێبانە بڵاو بکەرەوە کە مافی بڵاوکردنەوەت هەیە یان خۆڕایی و بەڕێگەپێدراون.</div>
+
+<div class="section-head">
+<h2>گەڕان لە کتێبەکان</h2>
+<span id="count">1 کتێب</span>
+</div>
+
+<div class="toolbar">
+<input class="search" id="search" type="search"
+placeholder="ناوی کتێب یان نووسەر بنووسە...">
+
+<select id="category">
+<option value="هەموو">هەموو بەشەکان</option>
+<option>خوێندن</option>
+<option>مێژوو</option>
+<option>جوگرافیا</option>
+<option>ئەدەب</option>
+<option>گشتی</option>
+</select>
+</div>
+
+<div class="section-head">
+<h2>کتێبەکان</h2>
+<span>کتێبەکان</span>
+</div>
+
+<div class="grid" id="books"></div>
+
+<section id="reader">
+<div class="section-head">
+<h2 id="readerTitle">خوێندنەوەی کتێب</h2>
+<button onclick="closeReader()">داخستن</button>
+</div>
+<iframe id="pdfView"></iframe>
+</section>
+
 </main>
+
 <footer>© کتێبخانەی مشهود کفتە</footer>
+
 <script>
-const books=[{
+
+const books = [
+{
 title:'ژیاننامەی فلاف',
 author:'فلاف',
 category:'گشتی',
 url:'Adam-flafl.pdf',
 filename:'Adam-flafl.pdf'
-}];const booksEl=document.getElementById('books'),search=document.getElementById('search'),category=document.getElementById('category');
-function render(){const q=search.value.trim().toLowerCase(),c=category.value;const filtered=books.filter(b=>(c==='هەموو'||b.category===c)&&(`${b.title} ${b.author}`.toLowerCase().includes(q)));document.getElementById('count').textContent=filtered.length+' کتێب';booksEl.innerHTML='';
-if(!filtered.length){booksEl.innerHTML='<div class="empty">هێشتا هیچ کتێبێک زیاد نەکراوە. PDF ـێک زیاد بکە بۆ دەستپێکردن.</div>';return}
-filtered.forEach(b=>{const card=document.createElement('article');card.className='card';card.innerHTML='<div class="cover">📖</div><h3></h3><p></p><div class="actions"><button class="read">خوێندنەوە</button><button class="secondary download">داگرتن</button></div>';card.querySelector('h3').textContent=b.title;card.querySelector('p').textContent=b.author+' • '+b.category;card.querySelector('.read').onclick=()=>openReader(b);card.querySelector('.download').onclick=()=>{const a=document.createElement('a');a.href=b.url;a.download=b.filename;a.click()};booksEl.appendChild(card)})}
-function openReader(b){document.getElementById('reader').style.display='block';document.getElementById('readerTitle').textContent=b.title;document.getElementById('pdfView').src=b.url;document.getElementById('reader').scrollIntoView({behavior:'smooth'})}
-function closeReader(){document.getElementById('reader').style.display='none';document.getElementById('pdfView').src=''}
-document.getElementById('pdfFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);books.push({title:f.name.replace(/\.pdf$/i,''),author:'زیادکراو لەلایەن بەکارهێنەر',category:'گشتی',url:u,filename:f.name});e.target.value='';render()});
-search.addEventListener('input',render);category.addEventListener('change',render);render();
+}
+];
+
+const booksEl = document.getElementById('books');
+const search = document.getElementById('search');
+const category = document.getElementById('category');
+
+function render() {
+const q = search.value.trim().toLowerCase();
+const c = category.value;
+
+const filtered = books.filter(b =>
+(c === 'هەموو' || b.category === c) &&
+(`${b.title} ${b.author}`).toLowerCase().includes(q)
+);
+
+document.getElementById('count').textContent =
+filtered.length + ' کتێب';
+
+booksEl.innerHTML = '';
+
+if (!filtered.length) {
+booksEl.innerHTML =
+'<div class="empty">هیچ کتێبێک نەدۆزرایەوە.</div>';
+return;
+}
+
+filtered.forEach(b => {
+const card = document.createElement('article');
+card.className = 'card';
+
+card.innerHTML =
+'<div class="cover">📖</div>' +
+'<h3></h3><p></p>' +
+'<div class="actions">' +
+'<button class="read">خوێندنەوە</button>' +
+'<button class="secondary download">داگرتن</button>' +
+'</div>';
+
+card.querySelector('h3').textContent = b.title;
+card.querySelector('p').textContent =
+b.author + ' • ' + b.category;
+
+card.querySelector('.read').onclick = () => openReader(b);
+
+card.querySelector('.download').onclick = () => {
+const a = document.createElement('a');
+a.href = b.url;
+a.download = b.filename;
+a.click();
+};
+
+booksEl.appendChild(card);
+});
+}
+
+function openReader(b) {
+document.getElementById('reader').style.display = 'block';
+document.getElementById('readerTitle').textContent = b.title;
+document.getElementById('pdfView').src = b.url;
+document.getElementById('reader').scrollIntoView();
+}
+
+function closeReader() {
+document.getElementById('reader').style.display = 'none';
+document.getElementById('pdfView').src = '';
+}
+
+search.addEventListener('input', render);
+category.addEventListener('change', render);
+
+render();
+
 </script>
+
 </body>
 </html>
-//web-sandbox.oaiusercontent.com/Adam-flafl.pdf
-Flafl
